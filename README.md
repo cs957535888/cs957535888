@@ -1,50 +1,89 @@
-Jt1078StreamServer
-🚗 JT/T 1078 国标流媒体服务（支持 HTTP-FLV 拉流 & 语音对讲）
-项目简介
-Jt1078StreamServer 是一套面向国标 JT/T 1078（车载视频/音频传输）的轻量级流媒体服务端，支持多厂商兼容（6/10字节SIM）、高并发、HTTP-FLV 拉流播放和平台到设备语音对讲（G.711A）功能。
+# JT1078 流媒体服务器
 
-🚦 高性能、低延迟：基于 Netty & Spring Boot 实现，无需第三方转码，原生推拉流。
+这是一个基于 Netty 和 Spring Boot 的流媒体服务器项目，用于处理 JT1078 协议的音视频数据。该项目主要用于接收来自设备的音视频流，并通过 HTTP 接口提供 FLV 和 G711 音频流。
 
-🛰 支持多终端接入：兼容主流设备/通道自动识别，无需手动适配。
+## 功能特性
 
-🔊 语音对讲支持：平台直接通过 TCP 实现语音下发、设备端无感对讲。
+- 支持接收 JT1078 协议的音视频数据
+- 支持通过 HTTP 接口提供 FLV 视频流
+- 支持通过 HTTP 接口提供 G711 音频流
+- 支持设备会话管理
+- 支持音视频流的推送和订阅
 
-🎥 HTTP-FLV 拉流：即插即播，支持 VLC、ffmpeg、浏览器 flv.js 直接播放。
+## 项目结构
 
-🔑 分离音视频会话、可扩展多端口，支持对讲/推流端口分离部署。
+- `Jt1078StreamServerApplication.java`: Spring Boot 应用启动类
+- `HttpStreamController.java`: 提供 HTTP 接口以流式传输 FLV 和 G711 音频
+- `FLVMuxer.java`: FLV 格式封装工具类
+- `FuaAssembler.java`: 用于组装 FU-A 分片
+- `JT1078FrameSplitter.java`: JT1078 协议帧拆分处理器
+- `TalkDownHandler.java`: 处理语音回传数据
+- `UnifiedPushHandler.java`: 统一推送处理器
+- `JT1078SessionManager.java`: 管理设备会话
+- `JT1078NettyServer.java`: Netty 服务器实现
+- `application.properties`: 配置文件
 
-主要特性
-国标JT/T 1078视频推流、自动拼帧、FLV封装
+## 安装与运行
 
-多通道&多设备并发拉流
+### 环境要求
 
-6/10字节SIM自动兼容，无惧国标/厂商混用
+- Java 8 或更高版本
+- Maven
+- Git
 
-G711A音频对讲，PC平台->服务器->设备全链路直通
+### 构建与运行
 
-支持自定义协议扩展和其它流媒体协议适配
+1. 克隆仓库:
+   ```bash
+   git clone https://gitee.com/lxygit0731/jt1078-stream-server.git
+   ```
 
-代码结构清晰，便于二次开发
+2. 进入项目目录:
+   ```bash
+   cd jt1078-stream-server
+   ```
 
-安装教程
-克隆项目源码 git clone https://gitee.com/yourrepo/Jt1078StreamServer.git
+3. 构建项目:
+   ```bash
+   mvn clean package
+   ```
 
-使用 JDK 17+，Maven 构建项目 mvn clean package
+4. 运行项目:
+   ```bash
+   mvn spring-boot:run
+   ```
 
-启动服务端 java -jar target/Jt1078StreamServer.jar
+## 使用示例
 
-使用说明
-设备推流：设备通过 JT1078/自定义协议推送视频/音频到 Netty 推流端口（默认6078）
+### 获取 FLV 视频流
 
-拉流播放：平台或PC使用 VLC/ffmpeg/浏览器访问 http://server:8080/stream/{sim}/{channel}.flv 拉流
+访问以下 URL 获取 FLV 视频流:
+```
+http://<server>:<port>/stream/<sim>/<channel>.flv
+```
 
-平台对讲：平台TCP连接对讲端口，发送 SIM+G711A 音频即可对讲
+### 获取 G711 音频流
 
-贡献指南
-Fork 项目仓库
+访问以下 URL 获取 G711 音频流:
+```
+http://<server>:<port>/audio/<sim>/<channel>.g711a
+```
 
-新建功能分支 Feat_xxx
+其中 `<server>` 是服务器地址，`<port>` 是服务器端口，`<sim>` 是设备 SIM 卡号，`<channel>` 是通道号。
 
-提交并描述您的更改
+## 测试工具
 
-新建 Pull Request
+项目包含测试工具 `JT1078TestPusher.java`，可用于测试推送 JT1078 协议数据包。
+
+## 贡献者指南
+
+欢迎贡献代码和报告问题。请遵循以下步骤:
+
+1. Fork 仓库
+2. 创建新分支
+3. 提交代码更改
+4. 创建 Pull Request
+
+## 许可证
+
+本项目采用 MIT 许可证。详情请查看 [LICENSE](LICENSE) 文件。
