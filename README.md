@@ -71,6 +71,8 @@ http://<server>:<port>/audio/<sim>/<channel>.g711a
 
 其中 `<server>` 是服务器地址，`<port>` 是服务器端口，`<sim>` 是设备 SIM 卡号，`<channel>` 是通道号。
 
+设备断流，拉流链接不断。
+
 ## 测试工具
 
 项目包含测试工具 `JT1078TestPusher.java`，可用于测试推送 JT1078 协议数据包。
